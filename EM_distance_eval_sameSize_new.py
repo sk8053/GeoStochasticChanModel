@@ -3,7 +3,7 @@
 # DISTANCE CAP (--d_max, off by default; e.g. --d_max 800): only held-out links with 2D distance < d_max are evaluated, for every N, p and the N = 1 reference (the links beyond are too sparse)
 # -*- coding: utf-8 -*-
 """
-Created on Wed Mar  8 10:14:57 2023
+Created on Wed Dec 22 2026
 
 @author: seongjoon kang
 
