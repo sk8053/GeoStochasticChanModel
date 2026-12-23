@@ -1,6 +1,3 @@
-
-train_cwgan_ebin_new.py
-100%
 # -*- coding: utf-8 -*-
 """
 Created on Wed Mar  8 10:14:57 2023
