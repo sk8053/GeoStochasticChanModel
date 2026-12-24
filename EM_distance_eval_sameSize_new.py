@@ -254,11 +254,11 @@ print(f'******************** n_rep  =  {n_rep}, batchsize = {batch_size}  ******
 tag = f'strat32_p{split_ratio}' if N_bins == 1 else f'dist2D_N{N_bins}_p{split_ratio}'
 if is_all:
     # all epoch-tagged checkpoints of this (N, p)
-    model_files = glob.glob(f'save_model_shared/N{N_bins}_p{split_ratio}/cwgan_z_25_{tag}_*_ebin.pt')
+    model_files = glob.glob(f'save_model/N{N_bins}_p{split_ratio}/cwgan_z_25_{tag}_*_ebin.pt')
 elif n_epoch == 0:
-    model_files = [f'save_model_shared/N{N_bins}_p{split_ratio}/cwgan_z_25_{tag}_ebin.pt']             # checkpoint without epoch tag
+    model_files = [f'save_model/N{N_bins}_p{split_ratio}/cwgan_z_25_{tag}_ebin.pt']             # checkpoint without epoch tag
 else:
-    model_files = [f'save_model_shared/N{N_bins}_p{split_ratio}/cwgan_z_25_{tag}_{n_epoch}_ebin.pt']
+    model_files = [f'save_model/N{N_bins}_p{split_ratio}/cwgan_z_25_{tag}_{n_epoch}_ebin.pt']
 
 print(f'number of model files ={len(model_files)}')
 # ------------------------------------------------------------------

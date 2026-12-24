@@ -30,3 +30,25 @@
 ### In addition, we compare the link state probabilities (LOS and outages). 
 
 ![los_prob_new](https://github.com/sk8053/GeoStochasticChanModel/assets/59175938/6d872cac-fcd0-4bf5-ab55-751183596338)
+
+
+# Citation
+
+If you use this code or model, please cite:
+
+```bibtex
+@article{kang2026geometry,
+  title   = {A Geometry-based Stochastic Wireless Channel Model using Generative Neural Networks},
+  author  = {Kang, Seongjoon},
+  journal = {arXiv preprint arXiv:2608.01840},
+  year    = {2026}
+}
+
+@inproceedings{kang2024geometry,
+  title     = {A Geometry-Based Stochastic Wireless Channel Model using Channel Images},
+  author    = {Kang, Seongjoon},
+  booktitle = {IEEE Virtual Conference on Communications (VCC)},
+  year      = {2024},
+  doi       = {10.1109/VCC63113.2024.10914420}
+}
+```

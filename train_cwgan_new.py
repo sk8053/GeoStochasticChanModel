@@ -57,7 +57,7 @@ parser.add_argument("--lr_g", type=float, default=1e-4,
                     help="Learning rate of generator for training model")
 parser.add_argument("--lr_c", type=float, default=1e-4,
                     help="Learning rate of critic for training model")
-parser.add_argument("--split_ratio", type=float, default=0.5,
+parser.add_argument("--split_ratio", type=float, default=1.0,
                     help="fraction p of the data used for training (0 < p <= 1); "
                          "N = 1: a random p-fraction of every stratum, N > 1: the lower p-fraction of every bin")
 parser.add_argument("--run_name", type=str, default=None,
@@ -127,9 +127,9 @@ print(f'image channel={img_channel},  Batch size = {batch_size}, the device is {
 data_dir = 'Herald_square_data'
 
 if start_epochs == 0:
-    saved_loc = f'save_model_shared/N{N_bins}_p{p_split}/cwgan_z_{z_dim}_{split_tag}_ebin.pt'
+    saved_loc = f'save_model/N{N_bins}_p{p_split}/cwgan_z_{z_dim}_{split_tag}_ebin.pt'
 else:
-    saved_loc = f'save_model_shared/N{N_bins}_p{p_split}/cwgan_z_{z_dim}_{split_tag}_{start_epochs}_ebin.pt'
+    saved_loc = f'save_model/N{N_bins}_p{p_split}/cwgan_z_{z_dim}_{split_tag}_{start_epochs}_ebin.pt'
 
 os.makedirs('save_model', exist_ok=True)
 file_path = f'{data_dir}/data_total.pickle'
@@ -326,7 +326,7 @@ if enable_tensorboard:
     writer_loss = SummaryWriter(f"logs/{run_name}/loss")
 
 #print(f"************************************* New model is saved: best loss ={np.round(best_test_loss, 4)} ***************************************")
-#saved_loc = f'save_model_shared/cwgan_z_{z_dim}_{split_tag}_{0}_ebin.pt'
+#saved_loc = f'save_model/cwgan_z_{z_dim}_{split_tag}_{0}_ebin.pt'
 #torch.save({
 #    'gen': gen.state_dict(),
 #    'critic': critic.state_dict(),
@@ -400,7 +400,7 @@ for epoch in range(epoch_saved + 1, n_epoch):
                 _ws_test_list.append(w_dist_test.item())
                 _corr_test_list.append(corr_dist_test.item())
 
-                print(f'### WS-distance from TEST is {round(w_dist_test.item(), 5)}, ### corr-distance is {round(corr_dist_test.item(), 5)}')
+                #print(f'### WS-distance from TEST is {round(w_dist_test.item(), 5)}, ### corr-distance is {round(corr_dist_test.item(), 5)}')
                 ws_dist_test_list.append(w_dist_test.item())
                 corr_dist_test_list.append(corr_dist_test.item())
 
@@ -448,7 +448,8 @@ for epoch in range(epoch_saved + 1, n_epoch):
             print(f"the updated best loss ={np.round(best_test_loss, 4)} ")
 
         print(f"************************************* New model is saved: best loss ={np.round(best_test_loss, 4)} ***************************************")
-        saved_loc = f'save_model_shared/N{N_bins}_p{p_split}/cwgan_z_{z_dim}_{split_tag}_{epoch}_ebin.pt'
+        saved_loc = f'save_model/N{N_bins}_p{p_split}/cwgan_z_{z_dim}_{split_tag}_{epoch}_ebin.pt'
+        os.makedirs(os.path.dirname(saved_loc), exist_ok=True)   # 2026-12-24: create the folder if missing
         torch.save({
             'gen': gen.state_dict(),
             'critic': critic.state_dict(),
@@ -543,4 +544,4 @@ result = subprocess.run(eval_cmd)
 #else:
 #    print("### Evaluation completed successfully.")
 '''
-Displaying train_cwgan_ebin_new.py.
+#Displaying train_cwgan_ebin_new.py.
