@@ -50,13 +50,14 @@ for _ in tqdm(range(3)):
     # randomly sample distances between Tx and Rx in x and y directions
     dx = np.random.uniform(low=10,high =800, size =(batch_size,))
     dy = np.random.uniform(low=10,high =800, size =(batch_size,))
+    dz = np.random.uniform(low=5,high =100, size =(batch_size,))
     # sample channel parameters by batchsize 
-    _chan_dict_list_model = chan_param_model.get_chan_params(dist_vec = np.column_stack((dx, dy, height_i)))
+    _chan_dict_list_model = chan_param_model.get_chan_params(dist_vec = np.column_stack((dx, dy, dz)), heights = height_i)
     
     # append channel parameters 
     chan_dict_list_model += _chan_dict_list_model  
     
-    dist3d = np.sqrt(dx**2 + dy**2 + height**2)
+    dist3d = np.sqrt(dx**2 + dy**2 + dz**2)
     dist3d_list += list(dist3d)
     
 

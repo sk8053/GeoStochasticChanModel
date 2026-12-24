@@ -68,7 +68,8 @@ class Channel_Params:
             # sort multi-path components based by pathloss
             I2 = np.argsort(path_loss_) 
             # cut multipath based on pathloss threshold
-            I = data_mat[j,0]<path_loss_threshold
+            #I = data_mat[j,0]<path_loss_threshold
+            I = path_loss_[I2]<path_loss_threshold
             
             # calculate the link state value by averaging the last raw
             ls = np.mean(data_mat[j, feature_dict['link state']])
@@ -111,29 +112,30 @@ class Channel_Params:
             
         return chan_dict_list
     
-    def get_chan_params(self, dist_vec):
+    def get_chan_params(self, dist_vec, heights):
         '''
         Parameters
         ----------
-        dist2d : array, shape = (batch_size, )
-            2D distance between Tx and Rx
+        dist3d : array, shape = (batch_size, )
+            3D distance between Tx and Rx
         height : scalar, height of Rx
 
         Returns
         -------
         data: multipath channel dictionaries
         '''
-        
+        heights = torch.tensor(heights, dtype = torch.float)
         batch_size = len(dist_vec)
         dist_vec = torch.tensor(dist_vec, dtype = torch.float32)
-        dx, dy, heights = dist_vec[:,0], dist_vec[:,1], dist_vec[:,2] 
+        dx, dy, _ = dist_vec[:,0], dist_vec[:,1], dist_vec[:,2] 
         #torch.repeat_interleave(torch.tensor([height]), batch_size, dim = 0)
-        dist3d = torch.sqrt(dx**2 + dy**2 + heights**2)
+        dist3d = torch.norm(dist_vec, dim =1)
+        dist3d_for_sampling = torch.sqrt(dx**2 + dy**2 + heights**2)
         dist2d = torch.sqrt(dx**2 + dy**2)
-        ang = torch.arccos(heights/dist3d)*180/torch.pi
+        ang = torch.arccos(heights/dist3d_for_sampling)*180/torch.pi
         
         condition = torch.concat([dist2d[:,None]/1000, heights[:,None]/120, 
-                                  dist3d[:,None]/1000, 
+                                  dist3d_for_sampling[:,None]/1000, 
                                   ang[:,None]/90], dim =1).to(self.device)
         
         noise = torch.randn(batch_size, self.z_dim, 1, 1).to(self.device)

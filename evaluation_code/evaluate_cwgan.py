@@ -166,10 +166,12 @@ def evaluate_cwgan(gen, cond_data_0, dataset_0, params: dict):
 
             # -------- Wasserstein distances --------
             wdist_dict = dict()
-            for i, key in enumerate(keys):
+            # 2026-12-24: loop in table_keys order so that values match their names
+            for key in table_keys:
+                i = keys.index(key)     # row of this parameter in the data
                 dist = w_dist(model_data_all[:, i, :].reshape(-1),
                               origin_data_all[:, i, :].reshape(-1))
-                wdist_dict[table_keys[i]] = round(float(dist), 5)
+                wdist_dict[key] = float(dist)     # 2026-12-24: correct name, not rounded
 
             if verbose:
                 print(f'height = {height}')

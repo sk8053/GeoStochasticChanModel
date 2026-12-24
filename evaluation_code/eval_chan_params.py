@@ -18,7 +18,7 @@ import matplotlib.pyplot as plt
 device = "cuda" if torch.cuda.is_available() else "cpu"
 
 batch_size = 5000
-height = 120
+height = 60
 pathloss_threshold = 180
 max_n_path = 25
 #dist2d_max = 1250
@@ -45,8 +45,8 @@ file_name_dict = {1.6:f'{dir_}/bs_1_6m.csv', 30:f'{dir_}/bs_30m.csv',
                   120:f'{dir_}/bs_120m.csv'}
 
 bs_data_df_original = pd.read_csv(file_name_dict[height])
-bs_data_df_original['link state'][bs_data_df_original['link state']==2] = -1
-
+#bs_data_df_original['link state'][bs_data_df_original['link state']==2] = -1
+bs_data_df_original.loc[bs_data_df_original['link state']==2, 'link state'] = -1
 
 tx_x, tx_y, tx_z = bs_data_df_original['tx_x'], bs_data_df_original['tx_y'], bs_data_df_original['tx_z']
 rx_x, rx_y, rx_z = bs_data_df_original['rx_x'], bs_data_df_original['rx_y'], bs_data_df_original['rx_z'] 
@@ -85,7 +85,7 @@ for iter in tqdm(range(10)):
                                                             path_loss_threshold=pathloss_threshold, 
                                                             feature_dict=feature_dict)
     
-    _chan_dict_list_model = chan_param_model.get_chan_params(dist_vec = np.column_stack((dx, dy, height_i)))
+    _chan_dict_list_model = chan_param_model.get_chan_params(dist_vec = np.column_stack((dx, dy, rx_z_i - tx_z_i)), heights= height_i)
     
     chan_dict_list_data += _chan_dict_list_data
     chan_dict_list_model += _chan_dict_list_model
@@ -143,10 +143,10 @@ for i, (chan_model, chan_data) in enumerate(zip(chan_dict_list_model, chan_dict_
         _dly_rms_data = compute_rms_spread(chan_data, feature='delay')
         dly_rms_data.append(_dly_rms_data)
         
-        _aoa_rms_data = compute_rms_spread(chan_model, feature='aoa')
+        _aoa_rms_data = compute_rms_spread(chan_data, feature='aoa')
         aoa_rms_data.append(_aoa_rms_data)
         
-        _aod_rms_data = compute_rms_spread(chan_model, feature='aod')
+        _aod_rms_data = compute_rms_spread(chan_data, feature='aod')
         aod_rms_data.append(_aod_rms_data)
         
         #if len(chan_data['path_loss']) >= 2:
@@ -221,6 +221,12 @@ plt.plot(np.sort(pathloss_list_model), np.linspace(0,1,len(pathloss_list_model))
 plt.title(f'Pathloss, height = {height}m')
 plt.legend()
     
+plt.figure()
+plt.plot(np.sort(delay_list_data), np.linspace(0,1,len(pathloss_list_data)), label = 'data')
+plt.plot(np.sort(delay_list_model), np.linspace(0,1,len(pathloss_list_model)), label = 'model')
+plt.title(f'Delay, height = {height}m')
+plt.legend()
+
 if 0:
 
     

@@ -368,7 +368,8 @@ def em_per_key(fake, real):
     Returns an array of length 7, in the order of table_keys (averaged later).
     """
     return np.array([w_dist(fake[:, i].reshape(-1), real[:, i].reshape(-1))
-                     for i in range(len(keys))])     # not rounded
+                     # 2026-12-24: compute in table_keys order so that values match their names
+                     for i in (keys.index(k) for k in table_keys)])     # not rounded
 
 
 def load_split(ckpt, path_i):
@@ -578,6 +579,11 @@ for idx, path_i in enumerate(model_files):
     # average over seeds, heights and the 7 parameters
     avg_corr_dict[epoch] = float(np.mean(mean_corr_dist))
     wdist_list_h = np.array(wdist_list_h)
+    # 2026-12-24: print one row per RX height (seed average), columns as in the paper table
+    em_table = wdist_list_h.reshape(len(seed_list), len(height_list), -1).mean(axis=0)
+    print('height & ' + ' & '.join(table_keys))
+    for h, row in zip(height_list, em_table):
+        print(f'{h} m & ' + ' & '.join(str(v) for v in row) + r' \\')
     print(f'=================================== average EM distance ({em_mode}, epoch={epoch}): {np.round(np.mean(wdist_list_h), 5)}, '
           f'corr-distance: {np.round(np.mean(mean_corr_dist), 5)}')
     avg_mean_loss_dict[epoch] = float(np.mean(wdist_list_h))       # not rounded
